@@ -1,0 +1,15 @@
+{
+ "model": "Efficient-Large-Model/Fast_dLLM_v2_1.5B",
+ "task": "humaneval",
+ "rule": "threshold",
+ "value": 1.0,
+ "batch_size": 16,
+ "limit": null,
+ "seconds": 422.428742647171,
+ "batched_calls": 4574,
+ "n": 164,
+ "accuracy": 0.40853658536585363,
+ "mean_answer_tokens": 251.0121951219512,
+ "tokens_per_pass": 0.9884169921086458,
+ "cut_or_empty": 0.036585365853658534
+}
