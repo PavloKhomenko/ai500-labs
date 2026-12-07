@@ -20,5 +20,6 @@ setup() {
 case "${1:-}" in
   setup) setup ;;
   parent) CUDA_VISIBLE_DEVICES="${GPU:-0}" python -m lab3.part1.baseline --task "${2:-gsm8k}" "${@:3}" ;;
-  *) echo "usage: $0 {setup|parent {gsm8k|humaneval} [--limit N] [--batch_size B]}"; exit 1 ;;
+  verify) CUDA_VISIBLE_DEVICES="${GPU:-0}" python -m lab3.part1.verify "${@:2}" ;;
+  *) echo "usage: $0 {setup|parent {gsm8k|humaneval} [--limit N] [--batch_size B]|verify [--n 20] [--batch 8]}"; exit 1 ;;
 esac

@@ -29,6 +29,11 @@ from .models import IM_END, MASK, answer_tokens
 RULES = ("threshold", "low_confidence", "margin", "random")
 
 
+def problem_seed(seed, problem):
+    """Seed of the random rule's generator for one problem (problem: its integer id in the dataset)."""
+    return seed * 100_000 + problem
+
+
 class _Row:
     def __init__(self, prompt, block_size, seed, trace):
         self.prompt = list(prompt)
@@ -138,6 +143,10 @@ def generate(model, prompts, rule="threshold", value=0.9, max_new_tokens=512, bl
             r.passes += 1
             if r.L == r.start:
                 X[j, 0] = logits[a, r.start - 1].argmax()
+                if trace:
+                    t2 = torch.softmax(logits[a, r.start - 1], dim=-1).topk(2).values.float().tolist()
+                    r.trace.append({"kind": "prefill", "pass": r.passes, "block_start": r.start,
+                                    "token": int(X[j, 0]), "top1": t2[0], "top2": t2[1]})
         del logits, cache
 
     active = list(range(n))
@@ -188,6 +197,10 @@ def generate(model, prompts, rule="threshold", value=0.9, max_new_tokens=512, bl
                 K[layer][j, :, r.start:r.start + bs] = k[j, :, top:top + bs]
                 V[layer][j, :, r.start:r.start + bs] = v[j, :, top:top + bs]
             nxt = int(logits[j, -1].argmax())
+            if trace:
+                t2 = torch.softmax(logits[j, -1], dim=-1).topk(2).values.float().tolist()
+                r.trace.append({"kind": "block_end", "pass": r.passes, "block_start": r.start, "token": nxt,
+                                "top1": t2[0], "top2": t2[1]})
             r.tokens += Xl[j]
             r.start += bs
             r.blocks += 1
@@ -215,7 +228,7 @@ def generate(model, prompts, rule="threshold", value=0.9, max_new_tokens=512, bl
                 top2 = p.topk(2, dim=-1).values.float()
                 for a, j in enumerate(denoise):
                     r = rows[active[j]]
-                    r.trace.append({"pass": r.passes, "block_start": r.start, "cols": cols[a].tolist(),
+                    r.trace.append({"kind": "denoise", "pass": r.passes, "block_start": r.start, "cols": cols[a].tolist(),
                                     "masked": masked[a].tolist(), "conf": conf[a].float().tolist(),
                                     "top1": top2[a, :, 0].tolist(), "top2": top2[a, :, 1].tolist(),
                                     "token": x1[a].tolist(), "commit": sel[a].tolist()})
