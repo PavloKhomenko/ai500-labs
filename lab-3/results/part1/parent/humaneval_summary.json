@@ -1,0 +1,12 @@
+{
+ "model": "Qwen/Qwen2.5-1.5B-Instruct",
+ "task": "humaneval",
+ "batch_size": 16,
+ "limit": null,
+ "seconds": 188.12562656402588,
+ "n": 164,
+ "accuracy": 0.5914634146341463,
+ "mean_answer_tokens": 187.2439024390244,
+ "tokens_per_pass": 0.9931004842744094,
+ "cut_or_empty": 0.018292682926829267
+}
