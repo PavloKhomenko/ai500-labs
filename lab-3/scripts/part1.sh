@@ -21,5 +21,6 @@ case "${1:-}" in
   setup) setup ;;
   parent) CUDA_VISIBLE_DEVICES="${GPU:-0}" python -m lab3.part1.baseline --task "${2:-gsm8k}" "${@:3}" ;;
   verify) CUDA_VISIBLE_DEVICES="${GPU:-0}" python -m lab3.part1.verify "${@:2}" ;;
-  *) echo "usage: $0 {setup|parent {gsm8k|humaneval} [--limit N] [--batch_size B]|verify [--n 20] [--batch 8]}"; exit 1 ;;
+  sweep) CUDA_VISIBLE_DEVICES="${GPU:-0}" python -m lab3.part1.sweep "${@:2}" ;;
+  *) echo "usage: $0 {setup|parent {gsm8k|humaneval} [--limit N] [--batch_size B]|verify [--n 20] [--batch 8]|sweep [--task gsm8k|humaneval|all] [--only NAME ...] [--limit N]}"; exit 1 ;;
 esac

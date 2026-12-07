@@ -47,17 +47,28 @@ def generate(model, tok, conversations, max_new_tokens, batch_size):
     return out
 
 
+def score_gsm8k(problems, answers):
+    rows = []
+    for q, a in zip(problems, answers, strict=True):
+        pred = scoring.extract_answer(a["text"])
+        rows.append({"id": q["id"], "gold": q["gold"], "pred": pred,
+                     "correct": scoring.is_correct(pred, q["gold"]), **a})
+    return rows
+
+
+def score_humaneval(problems, answers):
+    codes = [scoring.extract_code(a["text"]) for a in answers]
+    tests = humaneval.run_tests(problems, codes)
+    return [{"task_id": q["task_id"], "code": c, "passed": t["passed"], "result": t["result"], **a}
+            for q, a, c, t in zip(problems, answers, codes, tests, strict=True)]
+
+
 def run_gsm8k(cfg, model, tok, limit=None, batch_size=16):
     p = cfg["part1"]
     problems = data.load_gsm8k(p, limit)
     answers = generate(model, tok, [data.gsm8k_messages(p, q["question"]) for q in problems],
                        p["max_new_tokens"], batch_size)
-    rows = []
-    for q, a in zip(problems, answers):
-        pred = scoring.extract_answer(a["text"])
-        rows.append({"id": q["id"], "gold": q["gold"], "pred": pred,
-                     "correct": scoring.is_correct(pred, q["gold"]), **a})
-    return rows
+    return score_gsm8k(problems, answers)
 
 
 def run_humaneval(cfg, model, tok, limit=None, batch_size=16):
@@ -65,10 +76,7 @@ def run_humaneval(cfg, model, tok, limit=None, batch_size=16):
     problems = data.load_humaneval(p)[:limit]
     answers = generate(model, tok, [data.humaneval_messages(p, q["prompt"]) for q in problems],
                        p["max_new_tokens"], batch_size)
-    codes = [scoring.extract_code(a["text"]) for a in answers]
-    tests = humaneval.run_tests(problems, codes)
-    return [{"task_id": q["task_id"], "code": c, "passed": t["passed"], "result": t["result"], **a}
-            for q, a, c, t in zip(problems, answers, codes, tests)]
+    return score_humaneval(problems, answers)
 
 
 def summarize(rows, key):

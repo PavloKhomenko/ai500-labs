@@ -25,6 +25,7 @@ part1:
     low_confidence_k: [2, 4]
     margin_k: [2, 4]
     random_k: [1, 2, 4]
+    humaneval_thresholds: [1.0, 0.9]
     batch_size: 16
 
 part2: {}
