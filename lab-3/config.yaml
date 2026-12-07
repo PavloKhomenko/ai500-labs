@@ -19,7 +19,9 @@ part1:
     instruction: "Complete the following Python function. Return the complete function in one Python code block."
   timing:
     n_problems: 48
+    thresholds: [1.0, 0.9, 0.7]
     batch_sizes: [1, 4, 16]
+    batched_threshold: 0.9
   sweep:
     thresholds: [1.0, 0.9, 0.8, 0.7, 0.5]
     low_confidence_k: [2, 4]

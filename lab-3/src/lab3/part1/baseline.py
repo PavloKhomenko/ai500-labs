@@ -19,6 +19,17 @@ from .models import IM_END, answer_tokens, check_same_prompt, load_parent, load_
 
 
 @torch.no_grad()
+def generate_batch(model, prompts, max_new_tokens, pad):
+    """One left-padded batch of prompts (token id lists) -> [(answer ids, stopped)] in the same order."""
+    width = max(len(p) for p in prompts)
+    ids = torch.tensor([[pad] * (width - len(p)) + p for p in prompts], device=model.device)
+    mask = torch.tensor([[0] * (width - len(p)) + [1] * len(p) for p in prompts], device=model.device)
+    gen = model.generate(input_ids=ids, attention_mask=mask, max_new_tokens=max_new_tokens,
+                         do_sample=False, temperature=None, top_p=None, top_k=None, repetition_penalty=1.0,
+                         eos_token_id=IM_END, pad_token_id=pad, use_cache=True)
+    return [answer_tokens(gen[row, width:].tolist()) for row in range(len(prompts))]
+
+
 def generate(model, tok, conversations, max_new_tokens, batch_size):
     """Greedy answers in input order: [{'n_tokens', 'stopped', 'cut', 'passes', 'text'}].
 
@@ -26,19 +37,11 @@ def generate(model, tok, conversations, max_new_tokens, batch_size):
     """
     prompts = [prompt_ids(tok, m) for m in conversations]
     order = sorted(range(len(prompts)), key=lambda i: -len(prompts[i]))
-    pad = tok.pad_token_id
     out = [None] * len(prompts)
     for start in range(0, len(order), batch_size):
         idx = order[start:start + batch_size]
-        width = max(len(prompts[i]) for i in idx)
-        ids = torch.tensor([[pad] * (width - len(prompts[i])) + prompts[i] for i in idx], device=model.device)
-        mask = torch.tensor([[0] * (width - len(prompts[i])) + [1] * len(prompts[i]) for i in idx],
-                            device=model.device)
-        gen = model.generate(input_ids=ids, attention_mask=mask, max_new_tokens=max_new_tokens,
-                             do_sample=False, temperature=None, top_p=None, top_k=None, repetition_penalty=1.0,
-                             eos_token_id=IM_END, pad_token_id=pad, use_cache=True)
-        for row, i in enumerate(idx):
-            answer, stopped = answer_tokens(gen[row, width:].tolist())
+        for i, (answer, stopped) in zip(idx, generate_batch(model, [prompts[i] for i in idx], max_new_tokens,
+                                                            tok.pad_token_id)):
             out[i] = {"n_tokens": len(answer), "stopped": stopped,
                       "cut": not stopped and len(answer) >= max_new_tokens,
                       "passes": min(len(answer) + stopped, max_new_tokens),
