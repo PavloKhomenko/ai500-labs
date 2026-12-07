@@ -1,0 +1,21 @@
+[project]
+name = "lab3"
+version = "0.1.0"
+description = "AI500 Lab 3: diffusion decoding against its autoregressive parent, and decision models"
+requires-python = ">=3.11"
+# Fast-dLLM v2 ships remote code written for transformers 4.53.1 (it does not run on lab-2's transformers 5.x)
+dependencies = [
+    "torch>=2.5",
+    "transformers==4.53.1",
+    "accelerate",
+    "einops",
+    "datasets",
+    "pyyaml",
+    "pandas",
+    "matplotlib",
+    "scipy",
+]
+
+[build-system]
+requires = ["uv_build>=0.8,<0.13"]
+build-backend = "uv_build"
