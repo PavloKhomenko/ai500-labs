@@ -42,11 +42,11 @@ def load_gsm8k(cfg, n=None):
 
 
 def load_humaneval(cfg):
-    """All HumanEval problems as [{'task_id', 'prompt', 'entry_point', 'test'}]."""
+    """All HumanEval problems as [{'task_id', 'prompt', 'entry_point', 'test', 'canonical_solution'}]."""
     from datasets import load_dataset
 
     ds = load_dataset(cfg["humaneval"]["dataset"], split="test")
-    return [{k: ex[k] for k in ("task_id", "prompt", "entry_point", "test")} for ex in ds]
+    return [{k: ex[k] for k in ("task_id", "prompt", "entry_point", "test", "canonical_solution")} for ex in ds]
 
 
 def gsm8k_messages(cfg, question):
