@@ -1,23 +1,33 @@
 seed: 42
-output_dir: outputs           
+output_dir: outputs
 
 part1:
   parent: Qwen/Qwen2.5-1.5B-Instruct
   diffusion: Efficient-Large-Model/Fast_dLLM_v2_1.5B
-  dtype: float16       
+  dtype: float16
   max_new_tokens: 512
   block_size: 32
   small_block_size: 8
+  system_prompt: "You are a helpful assistant."
   gsm8k:
-    n_problems: 300         
+    dataset: openai/gsm8k
+    config: main
+    n_problems: 300
+    instruction: "\nPlease reason step by step, and put your final answer within \\boxed{}."
+  humaneval:
+    dataset: openai/openai_humaneval
+    instruction: "Complete the following Python function. Return the complete function in one Python code block."
   timing:
     n_problems: 48
+    thresholds: [1.0, 0.9, 0.7]
     batch_sizes: [1, 4, 16]
+    batched_threshold: 0.9
   sweep:
     thresholds: [1.0, 0.9, 0.8, 0.7, 0.5]
     low_confidence_k: [2, 4]
     margin_k: [2, 4]
     random_k: [1, 2, 4]
+    humaneval_thresholds: [1.0, 0.9]
     batch_size: 16
 
-part2: {}                     
+part2: {}

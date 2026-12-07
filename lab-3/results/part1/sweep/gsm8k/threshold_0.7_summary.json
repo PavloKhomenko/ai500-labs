@@ -1,0 +1,15 @@
+{
+ "model": "Efficient-Large-Model/Fast_dLLM_v2_1.5B",
+ "task": "gsm8k",
+ "rule": "threshold",
+ "value": 0.7,
+ "batch_size": 16,
+ "limit": null,
+ "seconds": 233.56965804100037,
+ "batched_calls": 2722,
+ "n": 300,
+ "accuracy": 0.63,
+ "mean_answer_tokens": 293.85,
+ "tokens_per_pass": 3.429856242017692,
+ "cut_or_empty": 0.013333333333333334
+}

@@ -1,0 +1,12 @@
+{
+ "model": "Qwen/Qwen2.5-1.5B-Instruct",
+ "task": "gsm8k",
+ "batch_size": 16,
+ "limit": null,
+ "seconds": 359.05830693244934,
+ "n": 300,
+ "accuracy": 0.7466666666666667,
+ "mean_answer_tokens": 303.58,
+ "tokens_per_pass": 0.996523794292211,
+ "cut_or_empty": 0.03
+}

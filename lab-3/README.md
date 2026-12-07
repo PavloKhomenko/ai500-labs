@@ -3,4 +3,66 @@
 - Part 1: Fast-dLLM v2 1.5B against its parent Qwen2.5-1.5B-Instruct (`src/lab3/part1/`)
 - Part 2: Qwen3-0.6B decision readouts R0-R3 (`src/lab3/part2/`)
 
-Settings and seeds: `config.yaml`. Outputs go to `outputs/` (not in git).
+Settings and seeds: `config.yaml`. Outputs go to `outputs/` (not in git), or to `/kaggle/working/outputs` on Kaggle.
+Package metadata and the lockfile: `pyproject.toml`, `uv.lock`.
+
+## Part 1: diffusion decoding against its autoregressive parent
+
+Report: [`report/part1.md`](report/part1.md). Pre-registered predictions: [`PREDICTIONS.md`](PREDICTIONS.md).
+Every step is a command of `scripts/part1.sh`; the settings are in `config.yaml` → `part1`.
+
+### Kaggle setup (GPU T4, internet on)
+```bash
+!git clone https://github.com/PavloKhomenko/ai500-labs.git   # until the PR is merged: add -b lab3-part1
+!bash ai500-labs/lab-3/scripts/part1.sh setup
+```
+`setup` installs the package (transformers 4.53.1: the remote code of Fast-dLLM v2 needs it), clones the official
+HumanEval harness at commit `b9453e8` into `lab-3/.human-eval/` and checks that both import. The models are public,
+so no token is needed. Results go to `/kaggle/working/outputs/part1/`; download them before the session ends.
+
+### Steps
+Times are for one Tesla T4.
+
+| step | command | what it does | time |
+|---|---|---|---|
+| 1 | `part1.sh parent gsm8k`<br>`part1.sh parent humaneval` | parent with its KV cache, greedy, batch 16, on the 300 GSM8K problems / 164 HumanEval problems | 6 min / 3 min |
+| 3 | `part1.sh verify` | sampler tests on the GPU: τ = 0.9 vs `model.generate` (20 problems), low-confidence k = 1 vs τ = 1.0, batch of 8 vs one by one (threshold and random) | |
+| 4 | `part1.sh sweep` | 12 GSM8K configurations + HumanEval at τ = 1.0 and 0.9, batch 16; finished configurations are skipped, so an interrupted run resumes | 84 min |
+| 5 | `part1.sh timing` | tokens/s, calls per token and time per call on 48 problems: parent, τ ∈ {1.0, 0.9, 0.7} and the best fixed-k at batch 1; parent and τ = 0.9 at batch 4 and 16. Run it alone on the GPU, after the sweep | 35 min |
+| 6 | `part1.sh evaluate` | tables with Wilson intervals, paired McNemar tests and bootstrap intervals, and the three figures; CPU only | seconds |
+
+Step 2 (the batched sampler) is the code in `src/lab3/part1/sampler.py`, used by steps 3–5.
+
+Useful options:
+- `parent gsm8k --limit 5`, `sweep --limit 16`: smoke tests on the first problems (saved with a `_limitN` suffix).
+- `sweep --task gsm8k --only threshold_0.9 random_2`: run selected configurations.
+- `timing --fixed_k margin_2`: choose the fixed-k row by hand instead of taking the best one from the sweep.
+- `GPU=1 bash .../part1.sh sweep`: use the second T4.
+
+### Locally (CPU)
+```bash
+cd lab-3
+uv sync
+uv run pytest                          # scoring, HumanEval harness, sampler tests on a tiny model
+bash scripts/part1.sh evaluate         # rebuilds the tables and figures from results/part1/
+```
+The HumanEval harness test is skipped unless the harness is cloned (`HUMAN_EVAL_DIR`, default `lab-3/.human-eval`).
+
+### Files
+| path | contents |
+|---|---|
+| `config.yaml` → `part1` | models, dtype, lengths, prompts, sweep and timing settings; global `seed: 42` |
+| `data/gsm8k_sample.json` | the 300 GSM8K test indices, drawn once with seed 42 |
+| `src/lab3/part1/data.py`, `scoring.py`, `humaneval.py` | prompts, answer extraction and scoring, the HumanEval harness wrapper |
+| `src/lab3/part1/models.py`, `baseline.py` | model loading, prompt check, the parent baseline |
+| `src/lab3/part1/sampler.py` | the batched sampler with the threshold, low-confidence, margin and random rules |
+| `src/lab3/part1/verify.py`, `sweep.py`, `timing.py`, `evaluate.py` | steps 3–6 |
+| `tests/` | unit tests (`test_scoring.py`, `test_humaneval.py`, `test_sampler.py`) |
+| `results/part1/` | the saved outputs of every run: `parent/`, `verify.json`, `sweep/`, `timing/`, `evaluation/` |
+
+Every result file is one JSON line per problem (answer text, extracted answer or code, correctness, tokens, passes) plus a
+`_summary.json` with the configuration, run time and aggregate metrics.
+
+## Part 2
+
+_To be added._
