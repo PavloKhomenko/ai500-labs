@@ -13,6 +13,8 @@ dependencies = [
     "pandas",
     "matplotlib",
     "scipy",
+    "peft==0.17.1",
+    "wandb",
 ]
 
 [dependency-groups]

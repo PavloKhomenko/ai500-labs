@@ -20,3 +20,11 @@ is almost certain, so tokens chosen together rarely conflict.
   where the model is unsure.
 - Random (about 50%) will be clearly worse, but the gap (about 12 points) will be much smaller than LLaDA's 70.0 vs 21.3:
   Fast-dLLM v2 still writes left to right block by block, so random order can only shuffle 8 neighbouring positions.
+
+# Part 2: pre-registered predictions
+Known before: R0 letters get 0.99 of the mass on validation Choices; R2 one-epoch training loss 1.03 → 0.31 / 0.28.
+R1 and R3 not yet run.
+
+1. Flip rate with reversed options (BANKING77 test): R0 (15–25%) > R2 (5–10%) > R1 (< 2%).
+2. Accuracy on held-out intents: R2 ≈ R1 (75–85%) > R3 (70–80%) > R0 (40–55%).
+   Trained readouts 5–10 points higher on seen intents than on held-out ones.
