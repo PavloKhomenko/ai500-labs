@@ -65,4 +65,26 @@ Every result file is one JSON line per problem (answer text, extracted answer or
 
 ## Part 2
 
-_To be added._
+Four readouts on Qwen3-0.6B. The data, R0, R2, the trainer and the calibration are ready; R1 and R3 are to be added.
+Run `notebooks/lab3-part2.ipynb` on a T4; the settings are in `config.yaml` → `part2`, the metrics go to W&B.
+
+| path | contents |
+|---|---|
+| `data/part2/*.jsonl.gz` | the fixed items with their option lists: train 10,143, val 1,127, and four test sets |
+| `src/lab3/part2/data.py` | builds, saves, loads and checks the items |
+| `src/lab3/part2/readouts.py` | backbone with LoRA, the `Readout` interface, R0 (letters), R2 (pointer head) |
+| `src/lab3/part2/train.py` | one epoch of training with GradScaler and the gradient checks |
+| `src/lab3/part2/predict.py` | raw logits of every item, also with reversed options |
+| `src/lab3/part2/calibrate.py` | temperature, calibration error, reliability diagram |
+
+### Adding R1 and R3
+Subclass `Readout` and define `encode()` (token ids, positions to read, `n_logits`) and `score()` (raw logits).
+- R1: override `inputs()` to return the 4D mask.
+- R3: override `inputs()` to return the block mask and `position_ids`, and `loss()` for binary cross-entropy. Set
+  `link = "sigmoid"` and return `z_yes - z_no`: one logit per option for a Choice, one logit for a Noul.
+
+Use the same `batch_size`, seed and learning rates as R2. Only `micro_batch` may differ.
+
+### Choices made on validation items
+R0 asks "Reply with one letter only.": on 124 validation Choices the letters got 0.99 of the probability mass, against 0.33
+with "Answer with the letter of the correct option only.".
