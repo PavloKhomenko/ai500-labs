@@ -72,7 +72,7 @@ part2:
     batch_size: 16        # items per optimizer step, the same for every readout
     micro_batch: 8        # may differ between readouts
     lr: 2.0e-4
-    head_lr: 2.0e-4      # 1e-3 made the R2 loss jump in a short CPU test; compare on the GPU in the notebook
+    head_lr: 2.0e-4      # chosen over 1e-3 and 5e-5 by the loss over 100 R2 steps (README, Part 2)
     weight_decay: 0.0
     warmup_frac: 0.05
     max_grad_norm: 1.0

@@ -29,7 +29,7 @@
 
 ## 6. GPU runs (Kaggle, by the user)
 
-- [ ] 6.0 Compare head learning rates for 100 steps on a T4 and fix `head_lr`
-- [ ] 6.1 Train R2 for one epoch on a T4
-- [ ] 6.2 Register the predictions in PREDICTIONS.md before any test run
-- [ ] 6.3 Run R0 and R2 on the test sets, normal and reversed, and calibrate them
+- [x] 6.0 Compare head learning rates for 100 steps on a T4 and fix `head_lr`
+- [x] 6.1 Train R2 for one epoch on a T4
+- [x] 6.2 Register the predictions in PREDICTIONS.md before any test run
+- [x] 6.3 Run R0 and R2 on the test sets, normal and reversed, and calibrate them
