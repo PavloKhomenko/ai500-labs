@@ -10,7 +10,7 @@ from transformers import set_seed
 from lab3.common import load_config, out_dir
 from lab3.part2.calibrate import Calibration
 from lab3.part2.checks import run_all
-from lab3.part2.data import DecisionData
+from lab3.part2.data import SPLITS as SPLITS_ALL, DecisionData
 from lab3.part2.predict import Predictor
 from lab3.part2.readouts import Backbone, make_readout
 from lab3.part2.train import DecisionTrainer
@@ -29,7 +29,12 @@ class Runner:
         self.device = "cuda" if torch.cuda.is_available() else "cpu"
         print("device:", torch.cuda.get_device_name() if self.device == "cuda" else "cpu")
         self.backbone = Backbone(self.p2, self.device)
-        self.data = DecisionData(self.p2, self.seed).load()
+        dataset = DecisionData(self.p2, self.seed)
+        if not all(dataset.file(split).exists() for split in SPLITS_ALL):
+            print("data/part2 is missing: rebuilding it from the pinned dataset revisions")
+            dataset.save(dataset.build())
+        self.data = dataset.load()
+        print({split: len(items) for split, items in self.data.items()})
 
     def readout(self, name):
         return make_readout(name, self.backbone.tok, self.backbone.hidden_size, self.p2).to(self.device)
