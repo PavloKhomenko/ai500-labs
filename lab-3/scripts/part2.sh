@@ -53,6 +53,11 @@ pipeline() {
 
 parallel() {
   local a="$1" b="$2" status=0
+  if [ "$(python -c 'import torch; print(torch.cuda.device_count())')" -lt 2 ]; then
+    echo "one GPU: $a, then $b"
+    pipeline "$a" 0 && pipeline "$b" 0
+    return
+  fi
   pipeline "$a" 0 > "$OUT/part2/logs/$a-s$SEED.log" 2>&1 &
   local pa=$!
   pipeline "$b" 1 > "$OUT/part2/logs/$b-s$SEED.log" 2>&1 &
@@ -69,6 +74,7 @@ case "${1:-}" in
     nvidia-smi -L || true
     python -m pip install -q -e "$LAB"
     python -c "import torch, transformers, peft; print('torch', torch.__version__, '| transformers', transformers.__version__, '| peft', peft.__version__)"
+    python -c "import torch; assert torch.cuda.is_available(), 'no GPU: turn on the GPU accelerator'; print('GPUs:', [torch.cuda.get_device_name(i) for i in range(torch.cuda.device_count())])"
     wandb_env
     python -c "import os; print('wandb:', os.environ.get('WANDB_MODE', 'online'))"
     ;;

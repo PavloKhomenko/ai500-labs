@@ -24,7 +24,10 @@ class Runner:
         cfg = load_config()
         self.p2, self.seed = cfg["part2"], cfg["seed"]
         self.out = out_dir(cfg, "part2")
+        if not torch.cuda.is_available() and os.environ.get("LAB3_ALLOW_CPU") != "1":
+            raise RuntimeError("no GPU visible: turn on the GPU accelerator (or set LAB3_ALLOW_CPU=1)")
         self.device = "cuda" if torch.cuda.is_available() else "cpu"
+        print("device:", torch.cuda.get_device_name() if self.device == "cuda" else "cpu")
         self.backbone = Backbone(self.p2, self.device)
         self.data = DecisionData(self.p2, self.seed).load()
 
