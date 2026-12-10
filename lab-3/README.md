@@ -65,31 +65,61 @@ Every result file is one JSON line per problem (answer text, extracted answer or
 
 ## Part 2
 
-Four readouts on Qwen3-0.6B. The data, R0, R2, the trainer and the calibration are ready; R1 and R3 are to be added.
-Run `notebooks/lab3-part2.ipynb` on a T4 or larger GPU; the settings are in `config.yaml` → `part2`, the metrics go to W&B.
+Four readouts on Qwen3-0.6B. R0 and R2 were first run in `notebooks/lab3-part2.ipynb`. R1, R3 and the second seeds run
+from `scripts/part2.sh`. The settings are in `config.yaml` → `part2`, and everything is logged to W&B.
 
 | path | contents |
 |---|---|
 | `data/part2/*.jsonl.gz` | the fixed items with their option lists: train 10,143, val 1,127, and four test sets |
 | `src/lab3/part2/data.py` | builds, saves, loads and checks the items |
-| `src/lab3/part2/readouts.py` | backbone with LoRA, the `Readout` interface, R0 (letters), R2 (pointer head) |
+| `src/lab3/part2/readouts.py` | backbone with LoRA, the `Readout` interface, R0 (letters), R1 (option markers, bidirectional option block), R2 (pointer head), R3 (packed yes/no questions) |
+| `src/lab3/part2/checks.py` | R1 bidirectionality, R3 packed vs separate calls (fp32) and reversed-option invariance |
 | `src/lab3/part2/train.py` | one epoch of training with GradScaler and the gradient checks |
 | `src/lab3/part2/predict.py` | raw logits of every item, also with reversed options |
 | `src/lab3/part2/calibrate.py` | temperature, calibration error, reliability diagram |
+| `src/lab3/part2/run.py` | command line: `check`, `train`, `predict`, `evaluate` |
+| `tests/test_readouts.py` | R1/R3 masks, positions, packing and order invariance on a tiny random Qwen3 (CPU) |
 
-### Adding R1 and R3
-Subclass `Readout` and define `encode()` (token ids, positions to read, `n_logits`) and `score()` (raw logits).
-- R1: override `inputs()` to return the 4D mask.
-- R3: override `inputs()` to return the block mask and `position_ids`, and `loss()` for binary cross-entropy. Set
-  `link = "sigmoid"` and return `z_yes - z_no`: one logit per option for a Choice, one logit for a Noul.
+### R1 and R3
+- **R1:** the state, then `<|box_start|>` + option text for every option. An explicit 4D boolean mask keeps the state
+  causal and opens the option block in both directions. The score is `z_k = wᵀh` at the marker of option k, where `w` is
+  a linear head with no bias, initialised with std `marker_init_std`.
+- **R3:** the state, then one question per option: "Is the answer {option}? Reply with yes or no only, in lowercase.",
+  followed by the assistant prefix.
+  - A 4D block mask lets each question see the state and itself only.
+  - `position_ids` restart at the end of the state for every question.
+  - The score is `z_yes − z_no` at each answer position, from the frozen tied LM head.
+  - The loss is binary cross-entropy per option, averaged over the item's options.
+  - A Noul is one question listing the "yes: …" and "no: …" descriptions.
+- Both use the same LoRA (rank, targets), items, order, seed, `batch_size` and learning rates as R2. Only `micro_batch`
+  differs: 8 for R1, 4 for R3.
 
-Use the same `batch_size`, seed and learning rates as R2. Only `micro_batch` may differ.
+### Kaggle (2×T4, internet on)
+Add a Kaggle secret `WANDB_API_KEY` (Add-ons → Secrets) and attach it to the notebook. Optional secrets: `WANDB_ENTITY`,
+and `WANDB_BASE_URL` for a non-default W&B host. The script reads them itself; without a key it logs offline.
+```bash
+!git clone https://github.com/PavloKhomenko/ai500-labs.git
+!bash ai500-labs/lab-3/scripts/part2.sh setup
+!bash ai500-labs/lab-3/scripts/part2.sh test                # CPU tests of the masks
+!bash ai500-labs/lab-3/scripts/part2.sh r1r3                # check + train + predict: R1 on GPU 0, R3 on GPU 1
+!bash ai500-labs/lab-3/scripts/part2.sh train R2            # if outputs/part2/runs/R2-s42 is not there
+!bash ai500-labs/lab-3/scripts/part2.sh predict R0
+!bash ai500-labs/lab-3/scripts/part2.sh predict R2
+!bash ai500-labs/lab-3/scripts/part2.sh evaluate R0 R1 R2 R3
+!SEED=43 bash ai500-labs/lab-3/scripts/part2.sh train R2    # second seed of the two readouts closest in held-out accuracy
+```
+- `timing R3 20` runs a 20-step trial, to check memory and time before a full run.
+- `GPU=1` picks the GPU for single commands.
+- `MICRO_R3=2` lowers the micro-batch if R3 runs out of memory.
+- Logs of `r1r3` are in `outputs/part2/logs/`.
+- Runs, predictions, check results and metrics are in `/kaggle/working/outputs/part2/`. Finished runs and prediction files
+  are skipped, so an interrupted session can resume.
 
 ### Choices made on validation items
 R0 asks "Reply with one letter only.": on 124 validation Choices the letters got 0.99 of the probability mass, against 0.33
 with "Answer with the letter of the correct option only.".
 
-`head_lr` = 2e-4 was chosen on 100 R2 steps (seed 42, H100); R1 and R3 must use it too:
+`head_lr` = 2e-4 was chosen on 100 R2 steps (seed 42, H100); R1 uses it too (R3 has no head):
 
 | head_lr | loss, first 20 steps | loss, last 20 steps | max loss | skipped |
 |---|---|---|---|---|

@@ -67,12 +67,12 @@ class DecisionTrainer:
         for step in range(steps):
             for g in opt.param_groups:
                 g["lr"] = g["base_lr"] * lr_factor(step, warmup, total)
-            batch = [(readout.encode(items[i]), items[i]["gold"]) for i in order[step * size:(step + 1) * size]]
+            batch = [(readout.encode(items[i]), items[i]) for i in order[step * size:(step + 1) * size]]
             batch.sort(key=lambda x: len(x[0]["ids"]))       # less padding; the step still has the same items
             loss_sum = 0.0
             for i in range(0, len(batch), micro):
-                encoded, gold = zip(*batch[i:i + micro])
-                losses = readout.loss(readout(model, encoded), encoded, torch.tensor(gold, device=device))
+                encoded, chunk = zip(*batch[i:i + micro])
+                losses = readout.loss(readout(model, encoded), encoded, readout.gold(chunk, device))
                 loss = losses.sum() / len(batch)
                 scaler.scale(loss).backward()
                 loss_sum += loss.item()

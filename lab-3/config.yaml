@@ -62,6 +62,7 @@ part2:
       - transfer into account
   pointer_dim: 256
   pointer_init_std: 0.01   # initial logits of order 1; with 1/sqrt(hidden) their std was about 10
+  marker_init_std: 0.01
   lora:
     r: 16
     alpha: 32
