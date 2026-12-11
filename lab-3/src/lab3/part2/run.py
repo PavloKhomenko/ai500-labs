@@ -1,6 +1,7 @@
 import argparse
 import json
 import os
+import re
 
 import pandas as pd
 import torch
@@ -50,6 +51,31 @@ class Runner:
                           config={"part2": self.p2, "gpu": torch.cuda.get_device_name() if self.device == "cuda" else None,
                                   **config})
 
+    def fetch(self, artifact, dest):
+        if os.environ.get("WANDB_MODE") in ("offline", "disabled"):
+            return False
+        try:
+            api = wandb.Api()
+            entity = os.environ.get("WANDB_ENTITY") or api.default_entity
+            api.artifact(f"{entity}/{self.p2['wandb_project']}/{artifact}:latest").download(str(dest))
+            print(f"downloaded {artifact} from W&B to {dest}")
+            return True
+        except Exception as e:
+            print(f"{artifact} is not on W&B: {str(e)[:100]}")
+            return False
+
+    def upload(self, artifact, kind, path, run_name):
+        with self.wandb_run(run_name, kind) as run:
+            a = wandb.Artifact(artifact, type=kind)
+            a.add_dir(str(path)) if path.is_dir() else a.add_file(str(path))
+            run.log_artifact(a)
+
+    def trained_dir(self, name, seed):
+        run_dir = self.run_dir(name, seed)
+        if not (run_dir / "summary.json").exists():
+            self.fetch(f"{name}-s{seed}", run_dir)
+        return run_dir
+
     def check(self, name, n):
         items = self.data["val"][:n // 2] + self.data["val"][-(n - n // 2):]
         readout = self.readout(name)
@@ -60,13 +86,16 @@ class Runner:
         path = self.out / "checks" / f"{name}.json"
         path.parent.mkdir(parents=True, exist_ok=True)
         path.write_text(json.dumps(result, indent=1))
-        with self.wandb_run(f"check-{name}", "check", readout=name):
-            wandb.summary.update(result)
+        with self.wandb_run(f"check-{name}", "check", readout=name) as run:
+            run.summary.update(result)
+            artifact = wandb.Artifact(f"check-{name}", type="check")
+            artifact.add_file(str(path))
+            run.log_artifact(artifact)
         print(json.dumps(result, indent=1))
 
     def train(self, name, seed, max_steps=None, micro_batch=None):
         run_dir = self.run_dir(name, seed) if max_steps is None else self.out / "trials" / f"{name}-s{seed}-{max_steps}"
-        if (run_dir / "summary.json").exists():
+        if (run_dir / "summary.json").exists() or (max_steps is None and (self.trained_dir(name, seed) / "summary.json").exists()):
             print(f"{run_dir} is done")
             return
         set_seed(seed)
@@ -86,16 +115,20 @@ class Runner:
 
     def predictions(self, name, seed):
         path = lambda split, reverse: self.out / "predictions" / self.tag(name, seed) / f"{split}{'_reversed' if reverse else ''}.jsonl"
+        folder = path("val", False).parent
+        if any(not path(*j).exists() for j in JOBS):
+            self.fetch(f"pred-{self.tag(name, seed)}", folder)
         todo = [j for j in JOBS if not path(*j).exists()]
         if todo:
             readout = self.readout(name)
-            model = self.backbone.load() if name == "R0" else self.backbone.load_trained(readout, self.run_dir(name, seed))
+            model = self.backbone.load() if name == "R0" else self.backbone.load_trained(readout, self.trained_dir(name, seed))
             predictor = Predictor(self.p2)
             for split, reverse in todo:
                 predictor.save(predictor.predict(model, readout, self.data[split], reverse), path(split, reverse))
                 print("saved", path(split, reverse))
             del model
             torch.cuda.empty_cache()
+            self.upload(f"pred-{self.tag(name, seed)}", "predictions", folder, f"predict-{self.tag(name, seed)}")
         return {j: Predictor.load(path(*j)) for j in JOBS}
 
     @staticmethod
@@ -104,12 +137,33 @@ class Runner:
         back = {r["id"]: answer(r) for r in reversed_rows}
         return sum(answer(r) != back[r["id"]] for r in rows) / len(rows)
 
+    @staticmethod
+    def group(row):
+        if row["source"] == "typed_decisions":
+            return re.sub(r"_\d+-.*$", "", row["id"])
+        return row["options"][row["gold"]]
+
+    def breakdown(self, name, calibration, results):
+        rows = []
+        for split in SPLITS:
+            for kind in ("choice", "noul"):
+                part = [r for r in results[(split, False)] if r["type"] == kind]
+                groups = sorted({self.group(r) for r in part})
+                for g in groups:
+                    sub = [r for r in part if self.group(r) == g]
+                    conf, correct = calibration.outcomes(sub, True)
+                    predicted = [r["options"][max(range(len(r["logits"])), key=r["logits"].__getitem__)] for r in sub]
+                    rows.append({"readout": name, "split": split, "type": kind, "group": g, "n": len(sub),
+                                 "accuracy": correct.mean(), "confidence_scaled": conf.mean(),
+                                 "predicted_most": max(set(predicted), key=predicted.count)})
+        return rows
+
     def evaluate(self, names, seed):
-        rows, figures = [], {}
+        rows, groups, figures = [], [], {}
         for name in names:
             results = self.predictions(name, seed)
             calibration = Calibration(self.p2["eval"]["ece_bins"]).fit(results[("val", False)])
-            summary = self.run_dir(name, seed) / "summary.json"
+            summary = (self.run_dir(name, seed) if name == "R0" else self.trained_dir(name, seed)) / "summary.json"
             params = json.loads(summary.read_text())["params_trainable"] if summary.exists() else 0
             for split in SPLITS:
                 for kind in ("choice", "noul"):
@@ -121,18 +175,28 @@ class Runner:
                     if (split, True) in results:
                         row["flip_rate"] = self.flip_rate(part, results[(split, True)])
                     rows.append(row)
+            groups += self.breakdown(name, calibration, results)
             for split in ("test_seen", "test_held_out", "test_uareviews"):
                 figures[f"reliability/{name}/{split}"] = calibration.reliability_diagram(
                     results[(split, False)], f"{self.tag(name, seed)}, {split}")
         table = pd.DataFrame(rows)
-        stem = f"metrics_{'_'.join(names)}_s{seed}"
-        table.to_csv(self.out / f"{stem}.csv", index=False)
+        stem = f"{'-'.join(names)}-s{seed}"
+        folder = self.out / "eval" / stem
+        folder.mkdir(parents=True, exist_ok=True)
+        table.to_csv(folder / "metrics.csv", index=False)
+        by_group = pd.DataFrame(groups)
+        by_group.to_csv(folder / "metrics_by_group.csv", index=False)
         for key, fig in figures.items():
-            fig.savefig(self.out / f"{key.replace('/', '_')}_s{seed}.png", dpi=150)
-        with self.wandb_run(f"eval-{'-'.join(names)}-s{seed}", "eval", readouts=names, seed=seed):
-            wandb.log({"metrics": wandb.Table(dataframe=table), **{k: wandb.Image(f) for k, f in figures.items()}})
+            fig.savefig(folder / f"{key.replace('/', '_')}.png", dpi=150)
+        with self.wandb_run(f"eval-{stem}", "eval", readouts=names, seed=seed) as run:
+            wandb.log({"metrics": wandb.Table(dataframe=table), "metrics_by_group": wandb.Table(dataframe=by_group), **{k: wandb.Image(f) for k, f in figures.items()}})
+            artifact = wandb.Artifact(f"eval-{stem}", type="eval")
+            artifact.add_dir(str(folder))
+            run.log_artifact(artifact)
         with pd.option_context("display.width", 200, "display.max_columns", 30):
             print(table)
+            print(by_group[by_group.split != "test_seen"].pivot_table(index=["split", "type", "group"], columns="readout",
+                                                                     values="accuracy").round(3))
 
 
 def main():

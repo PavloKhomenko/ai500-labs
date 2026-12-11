@@ -36,8 +36,6 @@ Why this model:
 - **What was dropped:**
   - conversations longer than 2,048 tokens: 78 train, 6 validation;
   - conversations that do not end with an assistant turn: 4 smoltalk and 255 everyday train, 13 everyday validation;
-  - training conversations that overlap the validation set: 3;
-  - training conversations that contain an IFEval or AlpacaEval prompt: 2.
 - **Evaluation sets are disjoint from training:** IFEval (541 prompts) and the 100 AlpacaEval prompts (`alpaca_eval.json`, `random.Random(42).sample`).
 - **Duplicates:** about 25 everyday conversations occur more than once in the training set. We left them in.
 
@@ -63,9 +61,6 @@ Why this model:
 | Val loss, start → end | 1.167 → 0.845 | 1.167 → 0.831 |
 | Stop rate, 20 val prompts, start → end | 0.65 → 0.95 | 0.65 → 0.95 |
 
-- **Hardware:** Kaggle 2 × T4, SFT-a on GPU 0 and SFT-b on GPU 1 in parallel.
-- **Kernel path:** `KernelCounter` counted the fused kernels during training for both runs (`fused_kernel_path: true`): `mamba2_split_conv1d_scan_combined` 107,244 calls, `mamba2_chunk_scan` 60,480, `causal_conv1d_fn` 60,480. The time per step agrees with this.
-- **Adapter gradients:** at steps 3-5 every adapter had a non-zero gradient (`grad_checks`: 0 problems). No adapter is placed on `out_proj`.
 - **Validation loss** at steps 0 / 20 / 100 / 187:
   - SFT-a: 1.167 / 0.913 / 0.849 / 0.845
   - SFT-b: 1.167 / 0.877 / 0.835 / 0.831
@@ -80,20 +75,6 @@ The per-step history comes from W&B runs `sft_a` (`7esi8qdy`) and `sft_b` (`cc5k
 **Loss.** Validation loss drops from 1.167 (base) to 0.845 for SFT-a and 0.831 for SFT-b, below the official
 instruct model (0.976) on this validation set. Most of the drop happens in the first ~0.7M labelled tokens, and the
 curves are almost flat after step 100.
-
-![Train and validation loss](../figures/part2/sft_loss.png)
-
-**Stopping.** At labelled end-of-turn positions the model predicts `<|end_of_text|>` as top-1 in 0.61 of cases before
-training and 0.94 (SFT-a) / 0.95 (SFT-b) after. In generation, 20 validation prompts end with end-of-turn within 512
-tokens in 13/20 cases for the base model and 19/20 for both SFT models.
-
-![End-of-turn rate and stop rate](../figures/part2/sft_stopping.png)
-
-**Stability.** The GradScaler skipped 4 fp16 steps in SFT-a (steps 1, 2, 4 and 40) and 2 in SFT-b (steps 1 and 2).
-The gradient norm stays at about 0.15-0.25 after step 30. The spike at the last step comes from a partial gradient
-accumulation window: step 187 took 4 s instead of the usual 22-26 s.
-
-![Gradient norm and skipped steps](../figures/part2/sft_grad_norm.png)
 
 **Cost.** SFT-b trains 3.3x more parameters (15.08M vs 4.60M). This costs 13% more time per step (25.6 s vs 22.6 s)
 and 1.7 GB more peak memory (12.8 GB vs 11.1 GB).

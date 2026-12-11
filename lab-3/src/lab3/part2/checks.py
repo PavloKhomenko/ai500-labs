@@ -44,7 +44,9 @@ def run_all(model, readout, items, fp32_model=None):
         assert out["first_logit_change_from_last_option"] > 0, "R1: the option block is not bidirectional"
     if readout.name == "R3":
         out["packed_vs_separate_fp32"] = r3_packing(fp32_model or model, readout, items)
-        out["reversed"] = r3_reversal(model, readout, choices)
+        out["reversed_fp32"] = r3_reversal(fp32_model or model, readout, choices)
+        out["reversed_fp16"] = r3_reversal(model, readout, choices)
         assert out["packed_vs_separate_fp32"] < 1e-3, out
-        assert out["reversed"] < 2e-2, out
+        assert out["reversed_fp32"] < 1e-3, out
+        assert out["reversed_fp16"] < 0.1, out
     return out

@@ -112,7 +112,9 @@ and `WANDB_BASE_URL` for a non-default W&B host. The script reads them itself; w
 - `GPU=1` picks the GPU for single commands.
 - `MICRO_R3=2` lowers the micro-batch if R3 runs out of memory.
 - Logs of `r1r3` are in `outputs/part2/logs/`.
-- Runs, predictions, check results and metrics are in `/kaggle/working/outputs/part2/`. Finished runs and prediction files
+- Runs, predictions, check results and metrics are in `/kaggle/working/outputs/part2/` and are also uploaded to W&B as artifacts
+  (`R1-s42`, `pred-R1-s42`, `check-R3`, `eval-R0-R1-R2-R3-s42`, …). A new session downloads finished runs and predictions
+  from W&B instead of recomputing them. Finished runs and prediction files
   are skipped, so an interrupted session can resume.
 
 ### Choices made on validation items
