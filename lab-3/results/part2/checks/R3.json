@@ -1,0 +1,7 @@
+{
+ "batch_vs_single": 0.02315664291381836,
+ "packed_vs_separate_fp32": 1.3828277587890625e-05,
+ "reversed_fp32": 1.9311904907226562e-05,
+ "reversed_fp16": 0.02578592300415039,
+ "held_out_names_in_training_options": 0
+}

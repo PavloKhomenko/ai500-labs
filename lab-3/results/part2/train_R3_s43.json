@@ -1,0 +1,15 @@
+{
+ "gpu": "Tesla T4",
+ "gradient_checks": "[{\"step\": 0, \"problems\": [], \"biases\": {}}, {\"step\": 1, \"problems\": [], \"biases\": {}}]",
+ "micro_batch": 4,
+ "order_sha1": "5d0b9a1274748b5f18010edd6e66214f2bf4f4a9",
+ "params_total": 600637440,
+ "params_trainable": 4587520,
+ "peak_memory_gb": 1.721010176,
+ "readout": "R3",
+ "seed": 43,
+ "skipped_steps": [],
+ "steps": 634,
+ "steps_per_epoch": 634,
+ "train_seconds": 1283.5901458263397
+}

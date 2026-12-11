@@ -1,0 +1,5 @@
+{
+ "batch_vs_single": 0.019823551177978516,
+ "first_logit_change_from_last_option": 0.05905634164810181,
+ "held_out_names_in_training_options": 0
+}

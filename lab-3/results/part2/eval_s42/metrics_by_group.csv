@@ -1,0 +1,361 @@
+readout,split,type,group,n,accuracy,confidence_scaled,predicted_most
+R0,test_seen,choice,Refund not showing up,40,0.925,0.8980000356334475,Refund not showing up
+R0,test_seen,choice,activate my card,40,0.925,0.8677689713271164,activate my card
+R0,test_seen,choice,age limit,40,0.675,0.6746405154290251,age limit
+R0,test_seen,choice,apple pay or google pay,40,0.275,0.6243310667029507,apple pay or google pay
+R0,test_seen,choice,atm support,40,0.5,0.5805541184249293,atm support
+R0,test_seen,choice,balance not updated after cheque or cash deposit,40,0.65,0.7479809208417519,balance not updated after cheque or cash deposit
+R0,test_seen,choice,cancel transfer,40,0.625,0.7650104028360138,cancel transfer
+R0,test_seen,choice,card about to expire,40,0.775,0.8263905024285162,card about to expire
+R0,test_seen,choice,card acceptance,40,0.575,0.6514264295300186,card acceptance
+R0,test_seen,choice,card arrival,40,0.6,0.6779593871034091,card arrival
+R0,test_seen,choice,card delivery estimate,40,0.725,0.7436229261374226,card delivery estimate
+R0,test_seen,choice,card linking,40,0.625,0.6887435909045945,card linking
+R0,test_seen,choice,card not working,40,0.925,0.7578803103531602,card not working
+R0,test_seen,choice,card payment fee charged,40,0.85,0.8078724513889821,card payment fee charged
+R0,test_seen,choice,card payment wrong exchange rate,40,0.925,0.7923570987870499,card payment wrong exchange rate
+R0,test_seen,choice,card swallowed,40,0.75,0.7468303165410697,card swallowed
+R0,test_seen,choice,cash withdrawal charge,40,0.8,0.7312659560895428,cash withdrawal charge
+R0,test_seen,choice,cash withdrawal not recognised,40,0.6,0.674232770824192,cash withdrawal not recognised
+R0,test_seen,choice,change pin,40,0.925,0.8810125538225382,change pin
+R0,test_seen,choice,compromised card,40,0.675,0.6715898771902322,compromised card
+R0,test_seen,choice,contactless not working,40,0.75,0.7205135589772913,contactless not working
+R0,test_seen,choice,country support,40,0.3,0.5200338978896767,country support
+R0,test_seen,choice,declined card payment,40,0.875,0.8225950696079909,declined card payment
+R0,test_seen,choice,declined transfer,40,0.825,0.821465892229306,declined transfer
+R0,test_seen,choice,direct debit payment not recognised,40,0.525,0.6693585563893897,direct debit payment not recognised
+R0,test_seen,choice,disposable card limits,40,0.775,0.7019881528587779,disposable card limits
+R0,test_seen,choice,edit personal details,40,0.925,0.8331573352965442,edit personal details
+R0,test_seen,choice,exchange charge,40,0.825,0.8137795700067147,exchange charge
+R0,test_seen,choice,exchange via app,40,0.75,0.6477043564191977,exchange via app
+R0,test_seen,choice,extra charge on statement,40,0.7,0.7361790852563951,extra charge on statement
+R0,test_seen,choice,fiat currency support,40,0.875,0.7393143013470208,fiat currency support
+R0,test_seen,choice,get physical card,40,0.125,0.5388895461621257,get physical card
+R0,test_seen,choice,getting spare card,40,0.4,0.5383377606109552,getting spare card
+R0,test_seen,choice,getting virtual card,40,0.775,0.6726266608644356,getting virtual card
+R0,test_seen,choice,lost or stolen card,40,0.925,0.8417822897291206,lost or stolen card
+R0,test_seen,choice,lost or stolen phone,40,0.75,0.7184393692823003,lost or stolen phone
+R0,test_seen,choice,order physical card,40,0.5,0.6162266341902392,order physical card
+R0,test_seen,choice,pending card payment,40,0.925,0.8324830542882429,pending card payment
+R0,test_seen,choice,pending cash withdrawal,40,0.875,0.8484815597842472,pending cash withdrawal
+R0,test_seen,choice,pin blocked,40,0.825,0.7539794902509158,pin blocked
+R0,test_seen,choice,request refund,40,0.975,0.8611574080830335,request refund
+R0,test_seen,choice,supported cards and currencies,40,0.6,0.6560797589191237,supported cards and currencies
+R0,test_seen,choice,terminate account,40,0.975,0.8667413255757704,terminate account
+R0,test_seen,choice,top up by bank transfer charge,40,0.575,0.6048753142224903,top up by bank transfer charge
+R0,test_seen,choice,top up by card charge,40,0.65,0.6663271768002328,top up by card charge
+R0,test_seen,choice,top up by cash or cheque,40,0.9,0.7137324925603925,top up by cash or cheque
+R0,test_seen,choice,top up failed,40,0.875,0.8494307430483918,top up failed
+R0,test_seen,choice,top up limits,40,0.85,0.8052354515049733,top up limits
+R0,test_seen,choice,transaction charged twice,40,0.9,0.701597065146246,transaction charged twice
+R0,test_seen,choice,transfer not received by recipient,40,0.7,0.7682633698315334,transfer not received by recipient
+R0,test_seen,choice,transfer timing,40,0.85,0.7500468998858788,transfer timing
+R0,test_seen,choice,unable to verify identity,40,0.875,0.7998653798541803,unable to verify identity
+R0,test_seen,choice,verify my identity,40,0.95,0.8477615583011838,verify my identity
+R0,test_seen,choice,verify source of funds,40,1.0,0.902902384084158,verify source of funds
+R0,test_seen,choice,verify top up,40,0.925,0.8282341636592585,verify top up
+R0,test_seen,choice,virtual card not working,40,0.7,0.7320763839380573,virtual card not working
+R0,test_seen,choice,visa or mastercard,40,0.775,0.707907952747576,visa or mastercard
+R0,test_seen,choice,why verify identity,40,0.625,0.6921029507608765,why verify identity
+R0,test_seen,choice,wrong amount of cash received,40,0.575,0.6823404205552928,wrong amount of cash received
+R0,test_seen,choice,wrong exchange rate for cash withdrawal,40,0.625,0.6846116678677655,wrong exchange rate for cash withdrawal
+R0,test_held_out,choice,automatic top up,40,0.725,0.731764530403899,automatic top up
+R0,test_held_out,choice,balance not updated after bank transfer,40,0.45,0.679690520594539,balance not updated after bank transfer
+R0,test_held_out,choice,beneficiary not allowed,40,0.05,0.6366505863580301,pending transfer
+R0,test_held_out,choice,card payment not recognised,40,0.275,0.5713041898297364,card payment not recognised
+R0,test_held_out,choice,declined cash withdrawal,40,0.775,0.7202774938795299,declined cash withdrawal
+R0,test_held_out,choice,exchange rate,40,0.925,0.8142302567309855,exchange rate
+R0,test_held_out,choice,failed transfer,40,0.7,0.743507883286065,failed transfer
+R0,test_held_out,choice,get disposable virtual card,40,0.85,0.7971735683346663,get disposable virtual card
+R0,test_held_out,choice,passcode forgotten,40,0.925,0.8448654410883465,passcode forgotten
+R0,test_held_out,choice,pending top up,40,0.875,0.7494232566749927,pending top up
+R0,test_held_out,choice,pending transfer,40,0.85,0.8004548336755173,pending transfer
+R0,test_held_out,choice,receiving money,40,0.5,0.624510079548633,receiving money
+R0,test_held_out,choice,reverted card payment,40,0.475,0.7069311247354811,reverted card payment
+R0,test_held_out,choice,top up reverted,40,0.675,0.7896666336124053,top up reverted
+R0,test_held_out,choice,topping up by card,40,0.3,0.6248042409678718,topping up by card
+R0,test_held_out,choice,transfer fee charged,40,0.7,0.7072259854381677,transfer fee charged
+R0,test_held_out,choice,transfer into account,40,0.675,0.6968515688289643,transfer into account
+R0,test_typed,choice,agent_trace_observability,200,0.405,0.7401182373185449,success
+R0,test_typed,choice,customer_service,200,0.445,0.7578354910942312,billing
+R0,test_typed,choice,invoice_processing,100,0.3,0.7346154754067588,approve
+R0,test_typed,choice,security_incidents,100,0.17,0.590205879322612,close_benign
+R0,test_typed,noul,agent_trace_observability,100,0.45,0.5559007191080766,yes
+R0,test_typed,noul,customer_service,100,0.67,0.5842223749272795,yes
+R0,test_typed,noul,invoice_processing,200,0.5,0.5478237898696736,yes
+R0,test_typed,noul,security_incidents,200,0.605,0.5618761755433883,yes
+R0,test_uareviews,choice,Complaint / Dissatisfaction,412,0.3737864077669903,0.7071830887875796,Complaint / Dissatisfaction
+R0,test_uareviews,choice,Gratitude / Positive Feedback,1112,0.9028776978417267,0.9131502891675419,Gratitude / Positive Feedback
+R0,test_uareviews,choice,Neutral Comment,59,0.1864406779661017,0.6659592944528314,Gratitude / Positive Feedback
+R0,test_uareviews,choice,Question / Request for Help,97,0.5360824742268041,0.709254855427918,Question / Request for Help
+R0,test_uareviews,choice,Suggestion / Idea,57,0.10526315789473684,0.740603172853508,Gratitude / Positive Feedback
+R1,test_seen,choice,Refund not showing up,40,1.0,0.9771564710366298,Refund not showing up
+R1,test_seen,choice,activate my card,40,0.95,0.9696842149749951,activate my card
+R1,test_seen,choice,age limit,40,1.0,0.9939482502112403,age limit
+R1,test_seen,choice,apple pay or google pay,40,1.0,0.9900905719616964,apple pay or google pay
+R1,test_seen,choice,atm support,40,1.0,0.9840061185237434,atm support
+R1,test_seen,choice,balance not updated after cheque or cash deposit,40,1.0,0.9741633147755454,balance not updated after cheque or cash deposit
+R1,test_seen,choice,cancel transfer,40,0.975,0.9603623997907995,cancel transfer
+R1,test_seen,choice,card about to expire,40,0.975,0.9566164335385473,card about to expire
+R1,test_seen,choice,card acceptance,40,1.0,0.9847198333277717,card acceptance
+R1,test_seen,choice,card arrival,40,1.0,0.9639961476185871,card arrival
+R1,test_seen,choice,card delivery estimate,40,0.95,0.9564617762073621,card delivery estimate
+R1,test_seen,choice,card linking,40,0.875,0.9498842467013164,card linking
+R1,test_seen,choice,card not working,40,1.0,0.9811592573807216,card not working
+R1,test_seen,choice,card payment fee charged,40,0.975,0.981149355904849,card payment fee charged
+R1,test_seen,choice,card payment wrong exchange rate,40,1.0,0.9953774243857174,card payment wrong exchange rate
+R1,test_seen,choice,card swallowed,40,0.975,0.9395362193929759,card swallowed
+R1,test_seen,choice,cash withdrawal charge,40,0.95,0.9641376444256942,cash withdrawal charge
+R1,test_seen,choice,cash withdrawal not recognised,40,0.925,0.9253490626391787,cash withdrawal not recognised
+R1,test_seen,choice,change pin,40,1.0,0.9948697320335051,change pin
+R1,test_seen,choice,compromised card,40,0.925,0.9268329349419652,compromised card
+R1,test_seen,choice,contactless not working,40,0.95,0.9561642753151631,contactless not working
+R1,test_seen,choice,country support,40,1.0,0.9786638988301888,country support
+R1,test_seen,choice,declined card payment,40,1.0,0.990511528946499,declined card payment
+R1,test_seen,choice,declined transfer,40,0.875,0.9155721359781724,declined transfer
+R1,test_seen,choice,direct debit payment not recognised,40,0.925,0.9359844820635308,direct debit payment not recognised
+R1,test_seen,choice,disposable card limits,40,0.95,0.9845753644110105,disposable card limits
+R1,test_seen,choice,edit personal details,40,1.0,0.9928639769183946,edit personal details
+R1,test_seen,choice,exchange charge,40,0.95,0.9820828547415023,exchange charge
+R1,test_seen,choice,exchange via app,40,1.0,0.962437010789657,exchange via app
+R1,test_seen,choice,extra charge on statement,40,0.925,0.9747300734429057,extra charge on statement
+R1,test_seen,choice,fiat currency support,40,0.95,0.9844275043423348,fiat currency support
+R1,test_seen,choice,get physical card,40,0.975,0.9461427290713772,get physical card
+R1,test_seen,choice,getting spare card,40,0.975,0.9754747828932496,getting spare card
+R1,test_seen,choice,getting virtual card,40,1.0,0.9911580114910897,getting virtual card
+R1,test_seen,choice,lost or stolen card,40,0.95,0.9146264419536869,lost or stolen card
+R1,test_seen,choice,lost or stolen phone,40,1.0,0.9756376411137913,lost or stolen phone
+R1,test_seen,choice,order physical card,40,0.925,0.9049287993040792,order physical card
+R1,test_seen,choice,pending card payment,40,0.975,0.9501811560668619,pending card payment
+R1,test_seen,choice,pending cash withdrawal,40,0.975,0.9673945210360231,pending cash withdrawal
+R1,test_seen,choice,pin blocked,40,0.925,0.9532679090262111,pin blocked
+R1,test_seen,choice,request refund,40,0.95,0.967318697084294,request refund
+R1,test_seen,choice,supported cards and currencies,40,0.925,0.9268577561738202,supported cards and currencies
+R1,test_seen,choice,terminate account,40,1.0,0.9977388838576904,terminate account
+R1,test_seen,choice,top up by bank transfer charge,40,1.0,0.9705867889465114,top up by bank transfer charge
+R1,test_seen,choice,top up by card charge,40,1.0,0.9826823566454493,top up by card charge
+R1,test_seen,choice,top up by cash or cheque,40,0.975,0.9633893854968203,top up by cash or cheque
+R1,test_seen,choice,top up failed,40,1.0,0.9788979322527558,top up failed
+R1,test_seen,choice,top up limits,40,1.0,0.998675110595066,top up limits
+R1,test_seen,choice,transaction charged twice,40,1.0,0.9794749646680152,transaction charged twice
+R1,test_seen,choice,transfer not received by recipient,40,0.925,0.9691423481805896,transfer not received by recipient
+R1,test_seen,choice,transfer timing,40,0.975,0.9882368369585602,transfer timing
+R1,test_seen,choice,unable to verify identity,40,0.925,0.9369512537085967,unable to verify identity
+R1,test_seen,choice,verify my identity,40,1.0,0.9599126250709311,verify my identity
+R1,test_seen,choice,verify source of funds,40,1.0,0.9960277159867361,verify source of funds
+R1,test_seen,choice,verify top up,40,1.0,0.9841913204269833,verify top up
+R1,test_seen,choice,virtual card not working,40,0.9,0.9379399686687868,virtual card not working
+R1,test_seen,choice,visa or mastercard,40,0.975,0.965392916845218,visa or mastercard
+R1,test_seen,choice,why verify identity,40,0.925,0.9465443388922765,why verify identity
+R1,test_seen,choice,wrong amount of cash received,40,1.0,0.9718798892064944,wrong amount of cash received
+R1,test_seen,choice,wrong exchange rate for cash withdrawal,40,0.95,0.9450736147329669,wrong exchange rate for cash withdrawal
+R1,test_held_out,choice,automatic top up,40,0.875,0.9469631196923061,automatic top up
+R1,test_held_out,choice,balance not updated after bank transfer,40,0.95,0.9273699908626829,balance not updated after bank transfer
+R1,test_held_out,choice,beneficiary not allowed,40,0.3,0.8184570552821718,beneficiary not allowed
+R1,test_held_out,choice,card payment not recognised,40,0.875,0.8488345968768529,card payment not recognised
+R1,test_held_out,choice,declined cash withdrawal,40,1.0,0.9973680834916173,declined cash withdrawal
+R1,test_held_out,choice,exchange rate,40,1.0,0.990872490398281,exchange rate
+R1,test_held_out,choice,failed transfer,40,0.85,0.8827057921201579,failed transfer
+R1,test_held_out,choice,get disposable virtual card,40,1.0,0.998195836598813,get disposable virtual card
+R1,test_held_out,choice,passcode forgotten,40,1.0,0.979704486551898,passcode forgotten
+R1,test_held_out,choice,pending top up,40,0.9,0.9596007904550701,pending top up
+R1,test_held_out,choice,pending transfer,40,0.775,0.8950203678397177,pending transfer
+R1,test_held_out,choice,receiving money,40,0.625,0.883787730774779,receiving money
+R1,test_held_out,choice,reverted card payment,40,0.7,0.8499179684556978,reverted card payment
+R1,test_held_out,choice,top up reverted,40,0.85,0.9142565003337321,top up reverted
+R1,test_held_out,choice,topping up by card,40,0.6,0.7794176403109355,topping up by card
+R1,test_held_out,choice,transfer fee charged,40,0.95,0.9531932889162775,transfer fee charged
+R1,test_held_out,choice,transfer into account,40,0.875,0.8639401393027267,transfer into account
+R1,test_typed,choice,agent_trace_observability,200,0.36,0.41833144955359813,human_review
+R1,test_typed,choice,customer_service,200,0.745,0.7115476901989184,escalate_to_human
+R1,test_typed,choice,invoice_processing,100,0.44,0.4043757195240887,approve
+R1,test_typed,choice,security_incidents,100,0.74,0.645909054574139,investigate
+R1,test_typed,noul,agent_trace_observability,100,0.45,0.563605381153212,yes
+R1,test_typed,noul,customer_service,100,0.67,0.6859471205664679,yes
+R1,test_typed,noul,invoice_processing,200,0.675,0.7070700843118294,no
+R1,test_typed,noul,security_incidents,200,0.605,0.6549236317609253,yes
+R1,test_uareviews,choice,Complaint / Dissatisfaction,412,0.4174757281553398,0.39160107059166954,Complaint / Dissatisfaction
+R1,test_uareviews,choice,Gratitude / Positive Feedback,1112,0.8084532374100719,0.5171641527398947,Gratitude / Positive Feedback
+R1,test_uareviews,choice,Neutral Comment,59,0.4576271186440678,0.3727659957715843,Neutral Comment
+R1,test_uareviews,choice,Question / Request for Help,97,0.38144329896907214,0.4176773225269597,Question / Request for Help
+R1,test_uareviews,choice,Suggestion / Idea,57,0.2631578947368421,0.41501642407135164,Gratitude / Positive Feedback
+R2,test_seen,choice,Refund not showing up,40,1.0,0.9788099193571966,Refund not showing up
+R2,test_seen,choice,activate my card,40,0.975,0.976742994477695,activate my card
+R2,test_seen,choice,age limit,40,1.0,0.9971969872805975,age limit
+R2,test_seen,choice,apple pay or google pay,40,1.0,0.9960627280684806,apple pay or google pay
+R2,test_seen,choice,atm support,40,0.975,0.976562583654512,atm support
+R2,test_seen,choice,balance not updated after cheque or cash deposit,40,0.975,0.971410002014399,balance not updated after cheque or cash deposit
+R2,test_seen,choice,cancel transfer,40,0.95,0.9662122940491221,cancel transfer
+R2,test_seen,choice,card about to expire,40,1.0,0.9685923356754447,card about to expire
+R2,test_seen,choice,card acceptance,40,0.975,0.9418063830612091,card acceptance
+R2,test_seen,choice,card arrival,40,1.0,0.9711812830485756,card arrival
+R2,test_seen,choice,card delivery estimate,40,0.95,0.9584163542158649,card delivery estimate
+R2,test_seen,choice,card linking,40,0.95,0.9636928305956308,card linking
+R2,test_seen,choice,card not working,40,1.0,0.9928054690989929,card not working
+R2,test_seen,choice,card payment fee charged,40,0.975,0.9767809242623663,card payment fee charged
+R2,test_seen,choice,card payment wrong exchange rate,40,0.975,0.9789924379425898,card payment wrong exchange rate
+R2,test_seen,choice,card swallowed,40,0.925,0.9437997337659152,card swallowed
+R2,test_seen,choice,cash withdrawal charge,40,0.975,0.9667334069288177,cash withdrawal charge
+R2,test_seen,choice,cash withdrawal not recognised,40,0.925,0.9493405890896149,cash withdrawal not recognised
+R2,test_seen,choice,change pin,40,1.0,0.9949310246001162,change pin
+R2,test_seen,choice,compromised card,40,1.0,0.948433887177551,compromised card
+R2,test_seen,choice,contactless not working,40,0.95,0.9614480277989937,contactless not working
+R2,test_seen,choice,country support,40,1.0,0.9785756622040577,country support
+R2,test_seen,choice,declined card payment,40,0.975,0.9870164496837862,declined card payment
+R2,test_seen,choice,declined transfer,40,0.9,0.9308390629484457,declined transfer
+R2,test_seen,choice,direct debit payment not recognised,40,0.925,0.9304652665739679,direct debit payment not recognised
+R2,test_seen,choice,disposable card limits,40,0.95,0.9875164393047147,disposable card limits
+R2,test_seen,choice,edit personal details,40,1.0,0.9938182611616607,edit personal details
+R2,test_seen,choice,exchange charge,40,0.975,0.9871257711818832,exchange charge
+R2,test_seen,choice,exchange via app,40,1.0,0.9799147894434336,exchange via app
+R2,test_seen,choice,extra charge on statement,40,0.95,0.9689414664201943,extra charge on statement
+R2,test_seen,choice,fiat currency support,40,0.925,0.9688813373461229,fiat currency support
+R2,test_seen,choice,get physical card,40,0.975,0.9522865967641934,get physical card
+R2,test_seen,choice,getting spare card,40,0.975,0.9665628426716844,getting spare card
+R2,test_seen,choice,getting virtual card,40,0.975,0.9806583185752735,getting virtual card
+R2,test_seen,choice,lost or stolen card,40,0.95,0.9713489237179223,lost or stolen card
+R2,test_seen,choice,lost or stolen phone,40,0.975,0.9777821214807808,lost or stolen phone
+R2,test_seen,choice,order physical card,40,0.925,0.9147508960431825,order physical card
+R2,test_seen,choice,pending card payment,40,0.95,0.9544840707184239,pending card payment
+R2,test_seen,choice,pending cash withdrawal,40,0.95,0.9774769275630802,pending cash withdrawal
+R2,test_seen,choice,pin blocked,40,0.975,0.972704839030676,pin blocked
+R2,test_seen,choice,request refund,40,1.0,0.9809050448458179,request refund
+R2,test_seen,choice,supported cards and currencies,40,0.9,0.9244994348370401,supported cards and currencies
+R2,test_seen,choice,terminate account,40,1.0,0.9997012576002312,terminate account
+R2,test_seen,choice,top up by bank transfer charge,40,1.0,0.9844203248486249,top up by bank transfer charge
+R2,test_seen,choice,top up by card charge,40,1.0,0.9773936274294199,top up by card charge
+R2,test_seen,choice,top up by cash or cheque,40,0.95,0.953715333399785,top up by cash or cheque
+R2,test_seen,choice,top up failed,40,0.975,0.9814872547144191,top up failed
+R2,test_seen,choice,top up limits,40,1.0,0.9987174237532868,top up limits
+R2,test_seen,choice,transaction charged twice,40,1.0,0.9952509587592999,transaction charged twice
+R2,test_seen,choice,transfer not received by recipient,40,0.95,0.9646920703154119,transfer not received by recipient
+R2,test_seen,choice,transfer timing,40,0.975,0.976294709346503,transfer timing
+R2,test_seen,choice,unable to verify identity,40,0.95,0.9673072300122062,unable to verify identity
+R2,test_seen,choice,verify my identity,40,1.0,0.973358275560931,verify my identity
+R2,test_seen,choice,verify source of funds,40,1.0,0.9963991946172793,verify source of funds
+R2,test_seen,choice,verify top up,40,1.0,0.9866814238327443,verify top up
+R2,test_seen,choice,virtual card not working,40,0.95,0.9677874342559285,virtual card not working
+R2,test_seen,choice,visa or mastercard,40,0.975,0.9707037303224894,visa or mastercard
+R2,test_seen,choice,why verify identity,40,0.95,0.9496403889841567,why verify identity
+R2,test_seen,choice,wrong amount of cash received,40,1.0,0.9664958851507665,wrong amount of cash received
+R2,test_seen,choice,wrong exchange rate for cash withdrawal,40,0.95,0.9436110948349189,wrong exchange rate for cash withdrawal
+R2,test_held_out,choice,automatic top up,40,0.9,0.9258366296461915,automatic top up
+R2,test_held_out,choice,balance not updated after bank transfer,40,0.9,0.9064805862673382,balance not updated after bank transfer
+R2,test_held_out,choice,beneficiary not allowed,40,0.35,0.8348923282289092,beneficiary not allowed
+R2,test_held_out,choice,card payment not recognised,40,0.975,0.9153608475783637,card payment not recognised
+R2,test_held_out,choice,declined cash withdrawal,40,1.0,0.9966127730507612,declined cash withdrawal
+R2,test_held_out,choice,exchange rate,40,1.0,0.9994474386170108,exchange rate
+R2,test_held_out,choice,failed transfer,40,0.95,0.9340559487613469,failed transfer
+R2,test_held_out,choice,get disposable virtual card,40,1.0,0.9993702473289015,get disposable virtual card
+R2,test_held_out,choice,passcode forgotten,40,1.0,0.9979032151381476,passcode forgotten
+R2,test_held_out,choice,pending top up,40,0.925,0.9546854146574171,pending top up
+R2,test_held_out,choice,pending transfer,40,0.85,0.9002241967253969,pending transfer
+R2,test_held_out,choice,receiving money,40,0.675,0.8392730709581198,receiving money
+R2,test_held_out,choice,reverted card payment,40,0.675,0.8824743677247799,reverted card payment
+R2,test_held_out,choice,top up reverted,40,0.875,0.8970900476148671,top up reverted
+R2,test_held_out,choice,topping up by card,40,0.525,0.7671771401988374,topping up by card
+R2,test_held_out,choice,transfer fee charged,40,0.95,0.9783828935966487,transfer fee charged
+R2,test_held_out,choice,transfer into account,40,0.875,0.8892548613211348,transfer into account
+R2,test_typed,choice,agent_trace_observability,200,0.485,0.6343345753183552,partial
+R2,test_typed,choice,customer_service,200,0.75,0.7231190745243157,escalate_to_human
+R2,test_typed,choice,invoice_processing,100,0.48,0.407142501067924,approve
+R2,test_typed,choice,security_incidents,100,0.74,0.7116681861987861,investigate
+R2,test_typed,noul,agent_trace_observability,100,0.78,0.7373975265162822,no
+R2,test_typed,noul,customer_service,100,0.67,0.6601634311324202,yes
+R2,test_typed,noul,invoice_processing,200,0.695,0.7089092856866995,no
+R2,test_typed,noul,security_incidents,200,0.675,0.7181235342399358,yes
+R2,test_uareviews,choice,Complaint / Dissatisfaction,412,0.558252427184466,0.558423629526613,Complaint / Dissatisfaction
+R2,test_uareviews,choice,Gratitude / Positive Feedback,1112,0.8642086330935251,0.6767595719879018,Gratitude / Positive Feedback
+R2,test_uareviews,choice,Neutral Comment,59,0.3220338983050847,0.4775089882698578,Gratitude / Positive Feedback
+R2,test_uareviews,choice,Question / Request for Help,97,0.711340206185567,0.5721124573080153,Question / Request for Help
+R2,test_uareviews,choice,Suggestion / Idea,57,0.21052631578947367,0.4771739077757275,Gratitude / Positive Feedback
+R3,test_seen,choice,Refund not showing up,40,0.975,0.9746538991692966,Refund not showing up
+R3,test_seen,choice,activate my card,40,0.975,0.9549117821416246,activate my card
+R3,test_seen,choice,age limit,40,1.0,0.9895080540239187,age limit
+R3,test_seen,choice,apple pay or google pay,40,0.975,0.9575227613690197,apple pay or google pay
+R3,test_seen,choice,atm support,40,1.0,0.9914913512869798,atm support
+R3,test_seen,choice,balance not updated after cheque or cash deposit,40,0.975,0.9277128280553516,balance not updated after cheque or cash deposit
+R3,test_seen,choice,cancel transfer,40,0.975,0.9556537961611152,cancel transfer
+R3,test_seen,choice,card about to expire,40,1.0,0.9556644483511352,card about to expire
+R3,test_seen,choice,card acceptance,40,0.925,0.9157331044993124,card acceptance
+R3,test_seen,choice,card arrival,40,1.0,0.9268485942541844,card arrival
+R3,test_seen,choice,card delivery estimate,40,0.9,0.9201171421272123,card delivery estimate
+R3,test_seen,choice,card linking,40,0.9,0.9453570816297041,card linking
+R3,test_seen,choice,card not working,40,0.975,0.9686354858681376,card not working
+R3,test_seen,choice,card payment fee charged,40,1.0,0.976066670247899,card payment fee charged
+R3,test_seen,choice,card payment wrong exchange rate,40,1.0,0.9528244570964735,card payment wrong exchange rate
+R3,test_seen,choice,card swallowed,40,0.975,0.964307960211056,card swallowed
+R3,test_seen,choice,cash withdrawal charge,40,0.975,0.9548889203507193,cash withdrawal charge
+R3,test_seen,choice,cash withdrawal not recognised,40,0.925,0.9206601541322016,cash withdrawal not recognised
+R3,test_seen,choice,change pin,40,1.0,0.9520134353859415,change pin
+R3,test_seen,choice,compromised card,40,1.0,0.9036626699334167,compromised card
+R3,test_seen,choice,contactless not working,40,0.9,0.9683005038722969,contactless not working
+R3,test_seen,choice,country support,40,1.0,0.9489753236676075,country support
+R3,test_seen,choice,declined card payment,40,1.0,0.9723099572107865,declined card payment
+R3,test_seen,choice,declined transfer,40,0.95,0.9421910080326207,declined transfer
+R3,test_seen,choice,direct debit payment not recognised,40,0.925,0.9556523765940718,direct debit payment not recognised
+R3,test_seen,choice,disposable card limits,40,0.975,0.9547408494725182,disposable card limits
+R3,test_seen,choice,edit personal details,40,1.0,0.9955086283353889,edit personal details
+R3,test_seen,choice,exchange charge,40,0.975,0.9630659529078802,exchange charge
+R3,test_seen,choice,exchange via app,40,1.0,0.9848783992237665,exchange via app
+R3,test_seen,choice,extra charge on statement,40,0.95,0.936961445568582,extra charge on statement
+R3,test_seen,choice,fiat currency support,40,0.95,0.9583554916099792,fiat currency support
+R3,test_seen,choice,get physical card,40,1.0,0.962060885174223,get physical card
+R3,test_seen,choice,getting spare card,40,0.975,0.9640305334239109,getting spare card
+R3,test_seen,choice,getting virtual card,40,0.975,0.9154941009791582,getting virtual card
+R3,test_seen,choice,lost or stolen card,40,0.975,0.8843843007818448,lost or stolen card
+R3,test_seen,choice,lost or stolen phone,40,0.925,0.9548257848448014,lost or stolen phone
+R3,test_seen,choice,order physical card,40,0.85,0.8828665017791935,order physical card
+R3,test_seen,choice,pending card payment,40,0.975,0.9538812344568186,pending card payment
+R3,test_seen,choice,pending cash withdrawal,40,0.975,0.9761400883604935,pending cash withdrawal
+R3,test_seen,choice,pin blocked,40,0.975,0.9325640260521295,pin blocked
+R3,test_seen,choice,request refund,40,0.975,0.9734409526424098,request refund
+R3,test_seen,choice,supported cards and currencies,40,0.95,0.9552800766466547,supported cards and currencies
+R3,test_seen,choice,terminate account,40,1.0,0.9995590831716955,terminate account
+R3,test_seen,choice,top up by bank transfer charge,40,1.0,0.9766389424138561,top up by bank transfer charge
+R3,test_seen,choice,top up by card charge,40,1.0,0.9300591578147586,top up by card charge
+R3,test_seen,choice,top up by cash or cheque,40,0.975,0.9328018071779487,top up by cash or cheque
+R3,test_seen,choice,top up failed,40,0.975,0.9855830802536631,top up failed
+R3,test_seen,choice,top up limits,40,1.0,0.9872104414732344,top up limits
+R3,test_seen,choice,transaction charged twice,40,1.0,0.9586339658553994,transaction charged twice
+R3,test_seen,choice,transfer not received by recipient,40,0.9,0.9397876470601616,transfer not received by recipient
+R3,test_seen,choice,transfer timing,40,0.975,0.9630462787788566,transfer timing
+R3,test_seen,choice,unable to verify identity,40,1.0,0.9339485506976786,unable to verify identity
+R3,test_seen,choice,verify my identity,40,1.0,0.941080196787295,verify my identity
+R3,test_seen,choice,verify source of funds,40,1.0,0.9731334303853725,verify source of funds
+R3,test_seen,choice,verify top up,40,1.0,0.9703702944095639,verify top up
+R3,test_seen,choice,virtual card not working,40,0.925,0.9000485390950621,virtual card not working
+R3,test_seen,choice,visa or mastercard,40,0.975,0.9562910614109124,visa or mastercard
+R3,test_seen,choice,why verify identity,40,0.925,0.9280590678560812,why verify identity
+R3,test_seen,choice,wrong amount of cash received,40,1.0,0.940499364651074,wrong amount of cash received
+R3,test_seen,choice,wrong exchange rate for cash withdrawal,40,0.875,0.9253489465949187,wrong exchange rate for cash withdrawal
+R3,test_held_out,choice,automatic top up,40,0.925,0.7566728596416418,automatic top up
+R3,test_held_out,choice,balance not updated after bank transfer,40,0.9,0.6124622032185425,balance not updated after bank transfer
+R3,test_held_out,choice,beneficiary not allowed,40,0.3,0.7442472047244975,beneficiary not allowed
+R3,test_held_out,choice,card payment not recognised,40,1.0,0.95501196895734,card payment not recognised
+R3,test_held_out,choice,declined cash withdrawal,40,0.975,0.9760770841346252,declined cash withdrawal
+R3,test_held_out,choice,exchange rate,40,1.0,0.9999030403585559,exchange rate
+R3,test_held_out,choice,failed transfer,40,0.9,0.5885503234265248,failed transfer
+R3,test_held_out,choice,get disposable virtual card,40,1.0,0.9997599487171019,get disposable virtual card
+R3,test_held_out,choice,passcode forgotten,40,1.0,0.9998246416964909,passcode forgotten
+R3,test_held_out,choice,pending top up,40,0.925,0.8049009871232465,pending top up
+R3,test_held_out,choice,pending transfer,40,0.875,0.5925498118326871,pending transfer
+R3,test_held_out,choice,receiving money,40,0.775,0.8673886871942385,receiving money
+R3,test_held_out,choice,reverted card payment,40,0.575,0.8027789348170881,reverted card payment
+R3,test_held_out,choice,top up reverted,40,0.9,0.8442842747775284,top up reverted
+R3,test_held_out,choice,topping up by card,40,0.575,0.7922592359070035,topping up by card
+R3,test_held_out,choice,transfer fee charged,40,0.95,0.920962173881097,transfer fee charged
+R3,test_held_out,choice,transfer into account,40,0.95,0.7428262111009839,transfer into account
+R3,test_typed,choice,agent_trace_observability,200,0.57,0.8231335640707137,partial
+R3,test_typed,choice,customer_service,200,0.76,0.8409187747851427,escalate_to_human
+R3,test_typed,choice,invoice_processing,100,0.77,0.658112708549438,approve
+R3,test_typed,choice,security_incidents,100,0.74,0.9019411228647423,investigate
+R3,test_typed,noul,agent_trace_observability,100,0.85,0.8158062448361596,no
+R3,test_typed,noul,customer_service,100,0.71,0.6507185310506888,no
+R3,test_typed,noul,invoice_processing,200,0.905,0.8260392091303248,no
+R3,test_typed,noul,security_incidents,200,0.8,0.7955357325233355,no
+R3,test_uareviews,choice,Complaint / Dissatisfaction,412,0.616504854368932,0.7044814980294375,Complaint / Dissatisfaction
+R3,test_uareviews,choice,Gratitude / Positive Feedback,1112,0.8210431654676259,0.7225286878484798,Gratitude / Positive Feedback
+R3,test_uareviews,choice,Neutral Comment,59,0.1694915254237288,0.7213262786514973,Gratitude / Positive Feedback
+R3,test_uareviews,choice,Question / Request for Help,97,0.8144329896907216,0.7515610736321869,Question / Request for Help
+R3,test_uareviews,choice,Suggestion / Idea,57,0.3157894736842105,0.6547730487993224,Question / Request for Help
