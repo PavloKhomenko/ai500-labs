@@ -45,7 +45,7 @@ temperature 0, sweep batch size 16, seed 42 (random rule: one `torch.Generator` 
 | run | time |
 |---|---|
 | parent, GSM8K 300 / HumanEval 164 (batch 16) | 6.0 min / 3.1 min |
-| step 3 tests (`verify`) | _fill in from the Kaggle log_ |
+| step 3 tests (`verify`) | 11 min (checks 1–4: 152 s, 395 s, 44 s, 58 s) |
 | sweep: 12 GSM8K configurations + 2 HumanEval (batch 16) | 84 min in total (3.3–12.7 min each) |
 | timing: 9 rows on 48 problems | 35 min |
 
