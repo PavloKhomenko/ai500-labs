@@ -26,7 +26,7 @@ Times are for one Tesla T4.
 | step | command | what it does | time |
 |---|---|---|---|
 | 1 | `part1.sh parent gsm8k`<br>`part1.sh parent humaneval` | parent with its KV cache, greedy, batch 16, on the 300 GSM8K problems / 164 HumanEval problems | 6 min / 3 min |
-| 3 | `part1.sh verify` | sampler tests on the GPU: τ = 0.9 vs `model.generate` (20 problems), low-confidence k = 1 vs τ = 1.0, batch of 8 vs one by one (threshold and random) | |
+| 3 | `part1.sh verify` | sampler tests on the GPU: τ = 0.9 vs `model.generate` (20 problems), low-confidence k = 1 vs τ = 1.0, batch of 8 vs one by one (threshold and random) | 11 min |
 | 4 | `part1.sh sweep` | 12 GSM8K configurations + HumanEval at τ = 1.0 and 0.9, batch 16; finished configurations are skipped, so an interrupted run resumes | 84 min |
 | 5 | `part1.sh timing` | tokens/s, calls per token and time per call on 48 problems: parent, τ ∈ {1.0, 0.9, 0.7} and the best fixed-k at batch 1; parent and τ = 0.9 at batch 4 and 16. Run it alone on the GPU, after the sweep | 35 min |
 | 6 | `part1.sh evaluate` | tables with Wilson intervals, paired McNemar tests and bootstrap intervals, and the three figures; CPU only | seconds |
