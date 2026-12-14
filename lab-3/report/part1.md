@@ -1,6 +1,6 @@
 # Part 1: Fast-dLLM v2 1.5B against its autoregressive parent
 
-**Author of Part 1:** _your name_ · **Branch:** `lab3-part1` · All numbers below are produced by
+**Author of Part 1:** _Dariia Zadorozhna_ · **Branch:** `lab3-part1` · All numbers below are produced by
 `bash lab-3/scripts/part1.sh evaluate` from the files in `lab-3/results/part1/`.
 
 ## 1. Models, data and setup
